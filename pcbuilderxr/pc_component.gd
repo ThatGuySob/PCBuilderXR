@@ -85,6 +85,7 @@ func try_snap() -> bool:
 	var snap_point = closest_socket.get_node("SnapPoint")
 
 	freeze = true
+	reparent(closest_socket, true)
 	global_transform = snap_point.global_transform
 	installed = true
 

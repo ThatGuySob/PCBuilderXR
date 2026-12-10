@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ct1jyfx5uc26e"]
+
+[ext_resource type="PackedScene" uid="uid://deubfl3a6ledl" path="res://models/pc-case.glb" id="1_srelb"]
+[ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_kkn3j"]
+[ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_hk0mh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
+size = Vector3(0.22, 0.05, 0.45)
+
+[node name="PCCase" type="StaticBody3D" unique_id=1335604649]
+collision_layer = 4
+collision_mask = 2
+
+[node name="PC Case" parent="." unique_id=2142924915 instance=ExtResource("1_srelb")]
+
+[node name="Glass_Panel" parent="PC Case/Pc_Case" parent_id_path=PackedInt32Array(2142924915, 1154248543) index="4" unique_id=568114539]
+visible = false
+
+[node name="BaseCollision" type="CollisionShape3D" parent="." unique_id=522636076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_i7yid")
+
+[node name="MotherboardSocket" type="Area3D" parent="." unique_id=463207605 groups=["motherboard_socket"]]
+
+[node name="SnapPoint" type="Marker3D" parent="MotherboardSocket" unique_id=872735919]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0.06825566, 0.31593478, -0.0804278)
+
+[node name="InstallationLabel" type="Label3D" parent="." unique_id=1514240353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+visible = false
+pixel_size = 0.003
+billboard = 1
+no_depth_test = true
+modulate = Color(0, 1, 0, 1)
+text = "CPU installed successfully!"
+font = ExtResource("2_kkn3j")
+font_size = 24
+outline_size = 4
+
+[node name="SuccessSound" type="AudioStreamPlayer3D" parent="." unique_id=1938150296]
+stream = ExtResource("3_hk0mh")
+volume_db = -5.0
+unit_size = 1.0
+max_distance = 10.0
+
+[editable path="PC Case"]

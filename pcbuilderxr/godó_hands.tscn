@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://pcbuilderxr/label.tscn" id="2_2of5o"]
+[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="2_k85xd"]
 [ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_kyuun"]
 [ext_resource type="PackedScene" uid="uid://bu8banmfqunyv" path="res://pcbuilderxr/cpu.tscn" id="2_oyimb"]
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_ekf13"]
@@ -12,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dghswsc5y0wo3" path="res://pcbuilderxr/cooler.tscn" id="7_55tox"]
 [ext_resource type="PackedScene" uid="uid://vnoe142a3hg3" path="res://pcbuilderxr/gpu.tscn" id="8_ootya"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
+[ext_resource type="PackedScene" uid="uid://ct1jyfx5uc26e" path="res://pcbuilderxr/case.tscn" id="9_au2ei"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
@@ -66,6 +68,9 @@ size = Vector3(0.009, 0.005, 0.135)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
 size = Vector3(0.009, 0.005, 0.135)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31u35"]
+size = Vector3(0.26, 0.03, 0.32)
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -257,10 +262,14 @@ mesh = SubResource("BoxMesh_i7yid")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench" unique_id=1344198402]
 shape = SubResource("BoxShape3D_i7yid")
 
-[node name="Motherboard" type="StaticBody3D" parent="content" unique_id=1795256534]
+[node name="Motherboard" type="RigidBody3D" parent="content" unique_id=759061020 groups=["grabbable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.372, -0.8)
-collision_layer = 4
-collision_mask = 2
+collision_layer = 6
+collision_mask = 4
+script = ExtResource("2_k85xd")
+component_name = "Motherboard"
+socket_group = "motherboard_socket"
+snap_distance = 0.08
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard" unique_id=208582935]
 material_override = SubResource("StandardMaterial3D_kyuun")
@@ -384,13 +393,18 @@ volume_db = -5.0
 unit_size = 1.0
 max_distance = 10.0
 
+[node name="GrabArea" type="Area3D" parent="content/Motherboard" unique_id=739582190]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="content/Motherboard/GrabArea" unique_id=1333119291]
+shape = SubResource("BoxShape3D_31u35")
+
 [node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -0.65)
 
-[node name="RAM" parent="content" unique_id=1233737223 groups=["ram_socket"] instance=ExtResource("5_a6pvu")]
+[node name="RAM" parent="content" unique_id=1233737223 instance=ExtResource("5_a6pvu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.65)
 
-[node name="SSD" parent="content" unique_id=1461834346 groups=["ssd_socket"] instance=ExtResource("6_2pude")]
+[node name="SSD" parent="content" unique_id=1461834346 instance=ExtResource("6_2pude")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -0.65)
 
 [node name="Cooler" parent="content" unique_id=649355296 instance=ExtResource("7_55tox")]
@@ -398,8 +412,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.3, -0.65)
 
 [node name="GPU" parent="content" unique_id=796523828 instance=ExtResource("8_ootya")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.3, -0.95)
-component_name = "GPU"
-socket_group = "gpu_socket"
+
+[node name="PCCase" parent="content" unique_id=1335604649 instance=ExtResource("9_au2ei")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, -0.375, -0.8)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
