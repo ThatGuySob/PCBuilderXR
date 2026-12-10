@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
-[ext_resource type="PackedScene" uid="uid://2i1nqhynnlm0" path="res://pcbuilderxr/button.tscn" id="1_246bf"]
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://pcbuilderxr/label.tscn" id="2_2of5o"]
-[ext_resource type="Script" uid="uid://dpam5xwxbmwcv" path="res://pcbuilderxr/recieve_signals.gd" id="3_a0joh"]
-[ext_resource type="PackedScene" uid="uid://bo3p0qs3gk7ji" path="res://pcbuilderxr/analog.tscn" id="4_7x46j"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://pcbuilderxr/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://pcbuilderxr/hand.gd" id="7_2sspw"]
@@ -192,64 +189,10 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="content" type="Node3D" parent="." unique_id=351446812]
 
-[node name="record" parent="content" unique_id=1603534657 instance=ExtResource("1_246bf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59329855, 0.38707995, -0.49527264)
-behavior = 1
-
-[node name="label7" parent="content" unique_id=1033122597 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59707594, 0.30735976, -0.49527264)
-text = "RECORD"
-horizontal_alignment = 1
-
-[node name="play" parent="content" unique_id=819150630 instance=ExtResource("1_246bf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74835205, 0.38707995, -0.49527264)
-
-[node name="label8" parent="content" unique_id=661259583 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75212944, 0.30735976, -0.49527264)
-text = "PLAY"
-horizontal_alignment = 1
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="content" unique_id=1727792791]
-
-[node name="recieve_signals" type="Node" parent="content" unique_id=624172061]
-script = ExtResource("3_a0joh")
-
-[node name="analog" parent="content" unique_id=161052755 instance=ExtResource("4_7x46j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23705852, -0.0046572834, -0.49118236)
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
-
-[node name="on_off" parent="content" unique_id=1119412009 instance=ExtResource("1_246bf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35073173, 0, -0.48942775)
-
-[node name="toggle" parent="content" unique_id=393092532 instance=ExtResource("1_246bf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026131094, 0, -0.48065484)
-behavior = 1
-
-[node name="label" parent="content" unique_id=427717679 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, -0.052661713, -0.49143922)
-text = "Godó HANDs"
-horizontal_alignment = 1
-
-[node name="label4" parent="content" unique_id=258155036 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35123777, 0.06802264, -0.49143922)
-text = "ON/OFF"
-horizontal_alignment = 1
-
-[node name="label5" parent="content" unique_id=514401683 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019355774, 0.06802264, -0.49143922)
-text = "TOGGLE"
-horizontal_alignment = 1
-
-[node name="label2" parent="content" unique_id=1649182291 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026083082, -0.05301775, -0.4913038)
-text = "Godó HANDs"
-horizontal_alignment = 1
-
-[node name="label3" parent="content" unique_id=989036658 instance=ExtResource("2_2of5o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3963589, 0.2808963, -0.49108338)
-text = "Godó HANDs"
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
@@ -403,10 +346,6 @@ shape = SubResource("WorldBoundaryShape3D_307sh")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=625995929]
 environment = SubResource("Environment_c4jos")
 
-[connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
-[connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
-[connection signal="value_changed" from="content/on_off" to="content/recieve_signals" method="_on_button_1_value_changed"]
-[connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
 [connection signal="pose_ended" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_ended"]
