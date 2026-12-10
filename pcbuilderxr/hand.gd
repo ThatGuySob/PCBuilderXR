@@ -27,7 +27,7 @@ func try_grab() -> void:
 		return
 
 	for object in get_tree().get_nodes_in_group("grabbable"):
-		if object.held:
+		if object.held or object.installed:
 			continue
 
 		for area in object.grab_area.get_overlapping_areas():
