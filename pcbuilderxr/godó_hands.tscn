@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_kyuun"]
 [ext_resource type="PackedScene" uid="uid://bu8banmfqunyv" path="res://pcbuilderxr/cpu.tscn" id="2_oyimb"]
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_ekf13"]
+[ext_resource type="PackedScene" uid="uid://cyur20ite6t7o" path="res://pcbuilderxr/ram.tscn" id="5_a6pvu"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://pcbuilderxr/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://pcbuilderxr/hand.gd" id="7_2sspw"]
@@ -39,11 +40,17 @@ size = Vector3(0.244, 0.005, 0.305)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ekf13"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_to6co"]
+[sub_resource type="BoxMesh" id="BoxMesh_a6pvu"]
 size = Vector3(0.045, 0.005, 0.045)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_2pude"]
 size = Vector3(0.045, 0.005, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_to6co"]
+size = Vector3(0.009, 0.005, 0.135)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+size = Vector3(0.009, 0.005, 0.135)
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -248,16 +255,69 @@ mesh = SubResource("BoxMesh_fxmcq")
 shape = SubResource("BoxShape3D_to6co")
 
 [node name="CPUSocket" type="Area3D" parent="content/Motherboard" unique_id=125584460 groups=["cpu_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.06)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/CPUSocket" unique_id=851196735]
 material_override = SubResource("StandardMaterial3D_ekf13")
-mesh = SubResource("BoxMesh_to6co")
+mesh = SubResource("BoxMesh_a6pvu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/CPUSocket" unique_id=2102572624]
-shape = SubResource("BoxShape3D_fxmcq")
+shape = SubResource("BoxShape3D_2pude")
 
 [node name="SnapPoint" type="Marker3D" parent="content/Motherboard/CPUSocket" unique_id=2057086783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+
+[node name="RAMSocket1" type="Area3D" parent="content/Motherboard" unique_id=448617761 groups=["ram_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.005, -0.035)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/RAMSocket1" unique_id=257497516]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_to6co")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/RAMSocket1" unique_id=169680819]
+shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/RAMSocket1" unique_id=695658263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
+
+[node name="RAMSocket2" type="Area3D" parent="content/Motherboard" unique_id=551986755 groups=["ram_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.087, 0.005, -0.035)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/RAMSocket2" unique_id=915292775]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_to6co")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/RAMSocket2" unique_id=1360606833]
+shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/RAMSocket2" unique_id=1479504925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
+
+[node name="RAMSocket3" type="Area3D" parent="content/Motherboard" unique_id=874514510 groups=["ram_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099, 0.005, -0.035)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/RAMSocket3" unique_id=1889141119]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_to6co")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/RAMSocket3" unique_id=610636608]
+shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/RAMSocket3" unique_id=29447859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
+
+[node name="RAMSocket4" type="Area3D" parent="content/Motherboard" unique_id=1451099246 groups=["ram_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.111, 0.005, -0.035)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/RAMSocket4" unique_id=938930353]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_to6co")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/RAMSocket4" unique_id=696870987]
+shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/RAMSocket4" unique_id=980706485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
 
 [node name="InstallationLabel" type="Label3D" parent="content/Motherboard" unique_id=1030736431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
@@ -279,6 +339,9 @@ max_distance = 10.0
 
 [node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -0.65)
+
+[node name="RAM" parent="content" unique_id=1233737223 instance=ExtResource("5_a6pvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.65)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bu8banmfqunyv"]
 
-[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/cpu.gd" id="1_kmtef"]
+[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_kmtef"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6pvu"]
 albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
