@@ -7,6 +7,8 @@ signal component_installed(component_name: String)
 @export var snap_distance: float = 0.05
 @export var feedback_duration: float = 2.0
 @export var fade_duration: float = 1.0
+@export var required_socket_group: String = ""
+@export var dependency_message: String = ""
 
 var held := false
 var installed := false
@@ -75,6 +77,10 @@ func try_snap() -> bool:
 
 	if closest_socket == null:
 		return false
+		
+	if not check_dependencies():
+		show_feedback(closest_socket, dependency_message, false)
+		return false
 
 	var snap_point = closest_socket.get_node("SnapPoint")
 
@@ -108,7 +114,7 @@ func _on_area_exited(area: Area3D) -> void:
 		print("Finger left ", component_name)
 
 
-func show_feedback(socket: Node3D) -> void:
+func show_feedback(socket: Node3D, message: String = "", success: bool = true) -> void:
 	var label = socket.get_parent().get_node_or_null("InstallationLabel")
 
 	if not label:
@@ -120,7 +126,13 @@ func show_feedback(socket: Node3D) -> void:
 		if previous_tween.is_valid():
 			previous_tween.kill()
 
-	label.text = component_name + " installed!"
+	if success:
+		label.text = component_name + " installed!"
+		label.modulate = Color.GREEN
+	else:
+		label.text = message
+		label.modulate = Color.RED
+
 	label.modulate.a = 1.0
 	label.outline_modulate.a = 1.0
 	label.show()
@@ -134,3 +146,26 @@ func show_feedback(socket: Node3D) -> void:
 	tween.parallel().tween_property(label, "outline_modulate:a", 0.0, fade_duration)
 
 	tween.tween_callback(label.hide)
+
+func check_dependencies() -> bool:
+	print("Component: ", component_name)
+	print("Required group: '", required_socket_group, "'")
+
+	if required_socket_group == "":
+		print("No dependency configured")
+		return true
+
+	var sockets = get_tree().get_nodes_in_group(required_socket_group)
+
+	print("Required sockets found: ", sockets.size())
+
+	for socket in sockets:
+		print("Socket: ", socket.name)
+		print("Occupied: ", socket.get_meta("occupied", false))
+
+		if socket.get_meta("occupied", false):
+			print("Dependency satisfied")
+			return true
+
+	print("Dependency rejected")
+	return false

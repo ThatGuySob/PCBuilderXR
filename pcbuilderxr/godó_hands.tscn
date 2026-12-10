@@ -6,8 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_ekf13"]
 [ext_resource type="PackedScene" uid="uid://cyur20ite6t7o" path="res://pcbuilderxr/ram.tscn" id="5_a6pvu"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
+[ext_resource type="PackedScene" uid="uid://c0ltb6okkivfw" path="res://pcbuilderxr/ssd.tscn" id="6_2pude"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://pcbuilderxr/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://pcbuilderxr/hand.gd" id="7_2sspw"]
+[ext_resource type="PackedScene" uid="uid://dghswsc5y0wo3" path="res://pcbuilderxr/cooler.tscn" id="7_55tox"]
+[ext_resource type="PackedScene" uid="uid://vnoe142a3hg3" path="res://pcbuilderxr/gpu.tscn" id="8_ootya"]
 [ext_resource type="Script" uid="uid://muj58x3jqroj" path="res://addons/hand_pose_detector/hand_pose_detector.gd" id="8_osuj2"]
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
@@ -45,6 +48,18 @@ size = Vector3(0.045, 0.005, 0.045)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2pude"]
 size = Vector3(0.045, 0.005, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_au2ei"]
+size = Vector3(0.089, 0.008, 0.012)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k85xd"]
+size = Vector3(0.089, 0.008, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_55tox"]
+size = Vector3(0.082, 0.003, 0.024)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ootya"]
+size = Vector3(0.082, 0.003, 0.024)
 
 [sub_resource type="BoxMesh" id="BoxMesh_to6co"]
 size = Vector3(0.009, 0.005, 0.135)
@@ -267,6 +282,32 @@ shape = SubResource("BoxShape3D_2pude")
 [node name="SnapPoint" type="Marker3D" parent="content/Motherboard/CPUSocket" unique_id=2057086783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
 
+[node name="GPUSocket" type="Area3D" parent="content/Motherboard" unique_id=570227006 groups=["gpu_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0.005, 0.09)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/GPUSocket" unique_id=461103244]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_au2ei")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/GPUSocket" unique_id=1270833592]
+shape = SubResource("BoxShape3D_k85xd")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/GPUSocket" unique_id=978176677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.059, 0)
+
+[node name="SSDSocket" type="Area3D" parent="content/Motherboard" unique_id=1613234461 groups=["ssd_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0.025)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/SSDSocket" unique_id=1048974529]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_55tox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/SSDSocket" unique_id=1599609916]
+shape = SubResource("BoxShape3D_ootya")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/SSDSocket" unique_id=1148122199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+
 [node name="RAMSocket1" type="Area3D" parent="content/Motherboard" unique_id=448617761 groups=["ram_socket"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.005, -0.035)
 
@@ -319,6 +360,12 @@ shape = SubResource("BoxShape3D_fxmcq")
 [node name="SnapPoint" type="Marker3D" parent="content/Motherboard/RAMSocket4" unique_id=980706485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
 
+[node name="CoolerSocket" type="Area3D" parent="content/Motherboard" unique_id=1508492861 groups=["cooler_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.06)
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/CoolerSocket" unique_id=1850765216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.032, 0)
+
 [node name="InstallationLabel" type="Label3D" parent="content/Motherboard" unique_id=1030736431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 visible = false
@@ -340,8 +387,19 @@ max_distance = 10.0
 [node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -0.65)
 
-[node name="RAM" parent="content" unique_id=1233737223 instance=ExtResource("5_a6pvu")]
+[node name="RAM" parent="content" unique_id=1233737223 groups=["ram_socket"] instance=ExtResource("5_a6pvu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.65)
+
+[node name="SSD" parent="content" unique_id=1461834346 groups=["ssd_socket"] instance=ExtResource("6_2pude")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -0.65)
+
+[node name="Cooler" parent="content" unique_id=649355296 instance=ExtResource("7_55tox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.3, -0.65)
+
+[node name="GPU" parent="content" unique_id=796523828 instance=ExtResource("8_ootya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.3, -0.95)
+component_name = "GPU"
+socket_group = "gpu_socket"
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 

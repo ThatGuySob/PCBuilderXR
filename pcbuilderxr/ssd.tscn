@@ -3,27 +3,28 @@
 [ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_cwlft"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6pvu"]
-albedo_color = Color(0.16078432, 0.4745098, 1, 1)
+albedo_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_i7yid"]
-size = Vector3(0.007, 0.032, 0.133)
+size = Vector3(0.08, 0.003, 0.022)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
-size = Vector3(0.04, 0.004, 0.04)
+size = Vector3(0.08, 0.003, 0.022)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
-size = Vector3(0.06, 0.03, 0.06)
+size = Vector3(0.1, 0.025, 0.04)
 
-[node name="RAM" type="RigidBody3D" unique_id=2012325928 groups=["grabbable"]]
+[node name="SSD" type="RigidBody3D" unique_id=2012325928 groups=["grabbable"]]
 collision_layer = 2
 collision_mask = 4
 mass = 0.05
 continuous_cd = true
 script = ExtResource("1_cwlft")
-component_name = "RAM"
-socket_group = "ram_socket"
+component_name = "SSD"
+socket_group = "ssd_socket"
+snap_distance = 0.03
 
-[node name="RAMMesh" type="MeshInstance3D" parent="." unique_id=241357392]
+[node name="SSDMesh" type="MeshInstance3D" parent="." unique_id=241357392]
 material_override = SubResource("StandardMaterial3D_a6pvu")
 mesh = SubResource("BoxMesh_i7yid")
 
