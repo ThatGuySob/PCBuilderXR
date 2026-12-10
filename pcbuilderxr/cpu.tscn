@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bu8banmfqunyv"]
+
+[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/cpu.gd" id="1_kmtef"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6pvu"]
+albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7yid"]
+size = Vector3(0.04, 0.004, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
+size = Vector3(0.04, 0.004, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+size = Vector3(0.06, 0.03, 0.06)
+
+[node name="CPU" type="RigidBody3D" unique_id=2012325928 groups=["grabbable"]]
+collision_layer = 2
+collision_mask = 4
+mass = 0.05
+continuous_cd = true
+script = ExtResource("1_kmtef")
+
+[node name="CPUMesh" type="MeshInstance3D" parent="." unique_id=241357392]
+material_override = SubResource("StandardMaterial3D_a6pvu")
+mesh = SubResource("BoxMesh_i7yid")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=616781137]
+shape = SubResource("BoxShape3D_i7yid")
+
+[node name="GrabArea" type="Area3D" parent="." unique_id=826249126]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1207709515]
+shape = SubResource("BoxShape3D_fxmcq")

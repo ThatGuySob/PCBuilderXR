@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://pcbuilderxr/label.tscn" id="2_2of5o"]
+[ext_resource type="PackedScene" uid="uid://bu8banmfqunyv" path="res://pcbuilderxr/cpu.tscn" id="2_oyimb"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://pcbuilderxr/xr_camera_3d.gd" id="6_i4n1a"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://pcbuilderxr/hand.gd" id="7_2sspw"]
@@ -15,6 +16,32 @@
 [ext_resource type="PackedScene" uid="uid://bnf6crykenhd2" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oyimb"]
+albedo_color = Color(0.48674172, 0.20922881, 0.07943953, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7yid"]
+size = Vector3(1.5, 0.05, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
+size = Vector3(1.5, 0.05, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyuun"]
+albedo_color = Color(0.15686275, 0.49019608, 0.27450982, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fxmcq"]
+size = Vector3(0.244, 0.005, 0.305)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_to6co"]
+size = Vector3(0.244, 0.005, 0.305)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ekf13"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_to6co"]
+size = Vector3(0.045, 0.005, 0.045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+size = Vector3(0.045, 0.005, 0.045)
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -193,6 +220,45 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
+
+[node name="Workbench" type="StaticBody3D" parent="content" unique_id=2037367540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.8)
+collision_layer = 4
+collision_mask = 2
+
+[node name="Tabletop" type="MeshInstance3D" parent="content/Workbench" unique_id=781304267]
+material_override = SubResource("StandardMaterial3D_oyimb")
+mesh = SubResource("BoxMesh_i7yid")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench" unique_id=1344198402]
+shape = SubResource("BoxShape3D_i7yid")
+
+[node name="Motherboard" type="StaticBody3D" parent="content" unique_id=1795256534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.372, -0.8)
+collision_layer = 4
+collision_mask = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard" unique_id=208582935]
+material_override = SubResource("StandardMaterial3D_kyuun")
+mesh = SubResource("BoxMesh_fxmcq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard" unique_id=2047945587]
+shape = SubResource("BoxShape3D_to6co")
+
+[node name="CPUSocket" type="Area3D" parent="content/Motherboard" unique_id=125584460 groups=["cpu_socket"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="content/Motherboard/CPUSocket" unique_id=851196735]
+material_override = SubResource("StandardMaterial3D_ekf13")
+mesh = SubResource("BoxMesh_to6co")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Motherboard/CPUSocket" unique_id=2102572624]
+shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="SnapPoint" type="Marker3D" parent="content/Motherboard/CPUSocket" unique_id=2057086783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+
+[node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -0.65)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 

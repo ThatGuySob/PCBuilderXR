@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bqets0vx3kwug"]
+
+[node name="CPU" type="RigidBody3D" unique_id=2012325928]
