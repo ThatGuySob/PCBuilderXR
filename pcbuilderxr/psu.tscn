@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bf262lyg4id4u"]
+
+[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_trtsh"]
+[ext_resource type="PackedScene" uid="uid://cdu1qabw5ior0" path="res://models/power-supply-unit.glb" id="2_apc05"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
+size = Vector3(0.152, 0.09, 0.149)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+size = Vector3(0.172, 0.11, 0.169)
+
+[node name="PSU" type="RigidBody3D" unique_id=2012325928 groups=["grabbable"]]
+collision_layer = 2
+collision_mask = 4
+mass = 1.5
+continuous_cd = true
+script = ExtResource("1_trtsh")
+component_name = "PSU"
+socket_group = "psu_socket"
+snap_distance = 0.08
+
+[node name="power-supply-unit" parent="." unique_id=410165349 instance=ExtResource("2_apc05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=616781137]
+shape = SubResource("BoxShape3D_i7yid")
+
+[node name="GrabArea" type="Area3D" parent="." unique_id=826249126]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1207709515]
+shape = SubResource("BoxShape3D_fxmcq")

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ct1jyfx5uc26e"]
 
+[ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_hk0mh"]
 [ext_resource type="PackedScene" uid="uid://deubfl3a6ledl" path="res://models/pc-case.glb" id="1_srelb"]
 [ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_kkn3j"]
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_hk0mh"]
@@ -7,9 +8,17 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
 size = Vector3(0.22, 0.05, 0.45)
 
-[node name="PCCase" type="StaticBody3D" unique_id=1335604649]
-collision_layer = 4
-collision_mask = 2
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
+size = Vector3(0.24, 0.49, 0.47)
+
+[node name="PCCase" type="RigidBody3D" unique_id=1621244115]
+collision_layer = 6
+collision_mask = 4
+mass = 5.0
+continuous_cd = true
+script = ExtResource("1_hk0mh")
+component_name = "PC Case"
+socket_group = "case_socket"
 
 [node name="PC Case" parent="." unique_id=2142924915 instance=ExtResource("1_srelb")]
 
@@ -42,5 +51,25 @@ stream = ExtResource("3_hk0mh")
 volume_db = -5.0
 unit_size = 1.0
 max_distance = 10.0
+
+[node name="PSUSocket" type="Area3D" parent="." unique_id=2055659061 groups=["psu_socket"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.052138954, -0.28470427)
+
+[node name="SnapPoint" type="Marker3D" parent="PSUSocket" unique_id=1217061731]
+transform = Transform3D(1, 0, 0, 0, 0.85185796, 0, 0, 0, 1, 0, 0.016684853, -0.13130182)
+
+[node name="PanelSocket" type="Area3D" parent="." unique_id=1176414003 groups=["panel_socket"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16248354, -0.18730548, -0.3997084)
+
+[node name="SnapPoint" type="Marker3D" parent="PanelSocket" unique_id=1751063110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054109633, 0.18992054, 0.17949463)
+visible = false
+gizmo_extents = 0.02
+
+[node name="GrabArea" type="Area3D" parent="." unique_id=947577866]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1358576870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23157483, 0)
+shape = SubResource("BoxShape3D_fxmcq")
 
 [editable path="PC Case"]

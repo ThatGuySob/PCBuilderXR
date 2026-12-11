@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://yy16rpwuvkb"]
 
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://pcbuilderxr/label.tscn" id="2_2of5o"]
+[ext_resource type="PackedScene" uid="uid://bx6vml56lk534" path="res://models/commercial-workbench.glb" id="2_dmgn2"]
 [ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="2_k85xd"]
 [ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_kyuun"]
 [ext_resource type="PackedScene" uid="uid://bu8banmfqunyv" path="res://pcbuilderxr/cpu.tscn" id="2_oyimb"]
+[ext_resource type="Script" uid="uid://c7opuuput1eek" path="res://pcbuilderxr/recover_button.gd" id="3_8bv6l"]
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_ekf13"]
 [ext_resource type="PackedScene" uid="uid://cyur20ite6t7o" path="res://pcbuilderxr/ram.tscn" id="5_a6pvu"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
@@ -17,6 +19,8 @@
 [ext_resource type="Resource" uid="uid://ckjd0xa2a240p" path="res://addons/hand_pose_detector/poses/standard_pose_set.tres" id="9_x7nt5"]
 [ext_resource type="Script" uid="uid://8qemx50ogm7m" path="res://addons/hand_pose_detector/hand_pose_controller.gd" id="10_g5fh6"]
 [ext_resource type="Script" uid="uid://by434t17106ou" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="11_cvdvv"]
+[ext_resource type="PackedScene" uid="uid://bf262lyg4id4u" path="res://pcbuilderxr/psu.tscn" id="11_g8mav"]
+[ext_resource type="PackedScene" uid="uid://cnc04uf8oo675" path="res://pcbuilderxr/panel.tscn" id="12_75og2"]
 [ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="12_q0m23"]
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://pl71p2861rp8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
@@ -25,6 +29,10 @@
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_expav"]
+rough = true
+absorbent = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oyimb"]
 albedo_color = Color(0.48674172, 0.20922881, 0.07943953, 1)
 
@@ -32,7 +40,19 @@ albedo_color = Color(0.48674172, 0.20922881, 0.07943953, 1)
 size = Vector3(1.5, 0.05, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
-size = Vector3(1.5, 0.05, 0.8)
+size = Vector3(1.522, 0.1, 0.74514353)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hakm4"]
+size = Vector3(1.5, 0.1, 0.81491697)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hakm4"]
+albedo_color = Color(0.827451, 0.18431373, 0.18431373, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31u35"]
+size = Vector3(0.18, 0.06, 0.025)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vhfmv"]
+size = Vector3(0.18, 0.06, 0.025)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyuun"]
 albedo_color = Color(0.15686275, 0.49019608, 0.27450982, 1)
@@ -249,23 +269,56 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
+continuous_cd = true
 
 [node name="Workbench" type="StaticBody3D" parent="content" unique_id=2037367540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.8)
 collision_layer = 4
 collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_expav")
 
 [node name="Tabletop" type="MeshInstance3D" parent="content/Workbench" unique_id=781304267]
+visible = false
 material_override = SubResource("StandardMaterial3D_oyimb")
 mesh = SubResource("BoxMesh_i7yid")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench" unique_id=1344198402]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="content/Workbench" unique_id=1432169306]
+transform = Transform3D(0.89311266, 0, 0, 0, 2.7318358, 0, 0, 0, 0.81374544, -0.010030074, -0.6914668, 0.032224)
 shape = SubResource("BoxShape3D_i7yid")
 
+[node name="workbench table" parent="content/Workbench" unique_id=10523070 instance=ExtResource("2_dmgn2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8858156, 0.038730443)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench" unique_id=1856756088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013867408, 0.007458508)
+shape = SubResource("BoxShape3D_hakm4")
+
+[node name="RecoverButton" type="Area3D" parent="content/Workbench" unique_id=1943527355 node_paths=PackedStringArray("recovery_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.41916618)
+script = ExtResource("3_8bv6l")
+recovery_point = NodePath("../Recovery point")
+
+[node name="buttonmesh" type="MeshInstance3D" parent="content/Workbench/RecoverButton" unique_id=1369829812]
+material_override = SubResource("StandardMaterial3D_hakm4")
+mesh = SubResource("BoxMesh_31u35")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench/RecoverButton" unique_id=1769693835]
+shape = SubResource("BoxShape3D_vhfmv")
+
+[node name="Label3D" type="Label3D" parent="content/Workbench/RecoverButton" unique_id=36200914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017003328)
+pixel_size = 0.0007
+text = "Recover Items"
+font = ExtResource("2_kyuun")
+
+[node name="Recovery point" type="Marker3D" parent="content/Workbench" unique_id=1532590211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2577381, 0)
+
 [node name="Motherboard" type="RigidBody3D" parent="content" unique_id=759061020 groups=["grabbable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.372, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29350114, -0.8)
 collision_layer = 6
 collision_mask = 4
+continuous_cd = true
 script = ExtResource("2_k85xd")
 component_name = "Motherboard"
 socket_group = "motherboard_socket"
@@ -399,22 +452,38 @@ max_distance = 10.0
 shape = SubResource("BoxShape3D_31u35")
 
 [node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.3, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2595778, -0.65)
 
 [node name="RAM" parent="content" unique_id=1233737223 instance=ExtResource("5_a6pvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.3, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.24426103, -0.65)
+
+[node name="RAM2" parent="content" unique_id=909913708 instance=ExtResource("5_a6pvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275757, -0.2462833, -0.65)
+
+[node name="RAM3" parent="content" unique_id=835824084 instance=ExtResource("5_a6pvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34171617, -0.25082237, -0.65)
+
+[node name="RAM4" parent="content" unique_id=1695290947 instance=ExtResource("5_a6pvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25263363, -0.24541286, -0.65)
 
 [node name="SSD" parent="content" unique_id=1461834346 instance=ExtResource("6_2pude")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.3, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.2611156, -0.65)
 
 [node name="Cooler" parent="content" unique_id=649355296 instance=ExtResource("7_55tox")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.3, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.2647488, -0.65)
 
 [node name="GPU" parent="content" unique_id=796523828 instance=ExtResource("8_ootya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.3, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26714572, -0.22724581, -0.95)
 
-[node name="PCCase" parent="content" unique_id=1335604649 instance=ExtResource("9_au2ei")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, -0.375, -0.8)
+[node name="PCCase" parent="content" unique_id=1335604649 groups=["grabbable"] instance=ExtResource("9_au2ei")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, -0.31351364, -0.76480335)
+
+[node name="PSU" parent="content" unique_id=1145228495 instance=ExtResource("11_g8mav")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.20299375, -0.95)
+
+[node name="Panel" parent="content" unique_id=1930520027 instance=ExtResource("12_75og2")]
+transform = Transform3D(0.043531325, -0.99905205, 0, 0.99905205, 0.043531325, 0, 0, 0, 1, 0.15688801, -0.87919396, -0.8415003)
+snap_distance = 0.4
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 

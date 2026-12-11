@@ -13,7 +13,9 @@ signal component_installed(component_name: String)
 var held := false
 var installed := false
 var holding_hand: Node3D = null
-var grab_offset := Vector3.ZERO
+var grab_offset := Transform3D.IDENTITY
+var original_collision_mask: int
+var original_collision_layer: int
 
 @onready var grab_area: Area3D = $GrabArea
 
@@ -25,16 +27,24 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if held and is_instance_valid(holding_hand):
-		global_position = holding_hand.to_global(grab_offset)
-
+		var target = holding_hand.global_transform * grab_offset
+		global_position = target.origin
+		global_basis = target.basis.orthonormalized()
 
 func grab(hand: Node3D) -> void:
 	if held or installed:
 		return
 
 	holding_hand = hand
-	grab_offset = hand.to_local(global_position)
+	grab_offset = hand.global_transform.affine_inverse() * global_transform
 
+	original_collision_mask = collision_mask
+	original_collision_layer = collision_layer
+
+	collision_mask = 0
+	collision_layer = 0
+
+	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	freeze = true
 	held = true
 
@@ -51,25 +61,37 @@ func release() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 
+	collision_mask = original_collision_mask
+	collision_layer = original_collision_layer
+
 	if try_snap():
 		return
 
 	freeze = false
+	sleeping = false
+
 	print(component_name, " released")
 
 func try_snap() -> bool:
+	print("Searching group: '", socket_group, "'")
+	print("Sockets found: ", get_tree().get_nodes_in_group(socket_group).size())
 	var closest_socket: Node3D = null
 	var closest_distance: float = INF
 
 	for socket in get_tree().get_nodes_in_group(socket_group):
 
 		if socket.get_meta("occupied", false):
+			print("Socket already occupied: ", socket.name)
 			continue
 
 		var snap_point = socket.get_node("SnapPoint")
 		var distance = global_position.distance_to(
 			snap_point.global_position
 		)
+
+		print("Socket: ", socket.name)
+		print("Distance: ", distance)
+		print("Maximum distance: ", snap_distance)
 
 		if distance <= snap_distance and distance < closest_distance:
 			closest_socket = socket
