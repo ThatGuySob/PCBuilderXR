@@ -4,8 +4,7 @@ Student Number: C23398751
 Class Group: TU857
 
 Video:
-Video: https://youtu.be/nhEsdo4LBTA
-[![YouTube](http://img.youtu.be/nhEsdo4LBTA/0.jpg)](https://www.youtu.be/nhEsdo4LBTA)
+[![YouTube](http://img.youtube.com/vi/nhEsdo4LBTA/0.jpg)](https://www.youtube.com/watch?v=nhEsdo4LBTA)
 
 # Description of the project
 
