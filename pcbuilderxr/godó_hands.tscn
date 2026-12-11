@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://cmyxeshkakwd8" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="13_da44y"]
 [ext_resource type="PackedScene" uid="uid://pl71p2861rp8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_180pi"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://pcbuilderxr/tip.tscn" id="15_3gry1"]
+[ext_resource type="Script" uid="uid://bbjr3bvxv1pjl" path="res://pcbuilderxr/assembly_guide.gd" id="15_ylsow"]
 [ext_resource type="PackedScene" uid="uid://bnf6crykenhd2" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
@@ -91,6 +92,13 @@ size = Vector3(0.009, 0.005, 0.135)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_31u35"]
 size = Vector3(0.26, 0.03, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhfmv"]
+shading_mode = 0
+albedo_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hakm4"]
+size = Vector3(0.65, 0.45, 0.015)
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_cvdvv")
@@ -268,10 +276,10 @@ ambient_light_color = Color(1, 1, 1, 1)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="content" unique_id=1727792791]
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, 0.19271566, -0.49581215)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, -0.31102094, -1.0056467)
 continuous_cd = true
 
-[node name="Workbench" type="StaticBody3D" parent="content" unique_id=2037367540]
+[node name="Workbench" type="StaticBody3D" parent="content" unique_id=2037367540 groups=["workbench"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.8)
 collision_layer = 4
 collision_mask = 2
@@ -290,7 +298,7 @@ shape = SubResource("BoxShape3D_i7yid")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8858156, 0.038730443)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench" unique_id=1856756088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013867408, 0.007458508)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00858295, 0.007458508)
 shape = SubResource("BoxShape3D_hakm4")
 
 [node name="RecoverButton" type="Area3D" parent="content/Workbench" unique_id=1943527355 node_paths=PackedStringArray("recovery_point")]
@@ -315,7 +323,7 @@ font = ExtResource("2_kyuun")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2577381, 0)
 
 [node name="Motherboard" type="RigidBody3D" parent="content" unique_id=759061020 groups=["grabbable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29350114, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24398004, -0.6301786)
 collision_layer = 6
 collision_mask = 4
 continuous_cd = true
@@ -452,38 +460,88 @@ max_distance = 10.0
 shape = SubResource("BoxShape3D_31u35")
 
 [node name="CPU" parent="content" unique_id=2012325928 instance=ExtResource("2_oyimb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2595778, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17786111, -0.19034848, -0.6203779)
 
 [node name="RAM" parent="content" unique_id=1233737223 instance=ExtResource("5_a6pvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.24426103, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33334023, -0.17647463, -0.6989098)
 
 [node name="RAM2" parent="content" unique_id=909913708 instance=ExtResource("5_a6pvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275757, -0.2462833, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28398266, -0.16512322, -0.5285895)
 
 [node name="RAM3" parent="content" unique_id=835824084 instance=ExtResource("5_a6pvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34171617, -0.25082237, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41921806, -0.21029837, -0.65)
 
 [node name="RAM4" parent="content" unique_id=1695290947 instance=ExtResource("5_a6pvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25263363, -0.24541286, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24054873, -0.13811752, -0.70539206)
 
 [node name="SSD" parent="content" unique_id=1461834346 instance=ExtResource("6_2pude")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.2611156, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21544012, -0.20538822, -0.52540493)
 
 [node name="Cooler" parent="content" unique_id=649355296 instance=ExtResource("7_55tox")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.2647488, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.23154539, -0.65)
 
 [node name="GPU" parent="content" unique_id=796523828 instance=ExtResource("8_ootya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26714572, -0.22724581, -0.95)
+transform = Transform3D(0.87628937, 0, -0.48178515, 0, 1, 0, 0.48178515, 0, 0.87628937, 0.47047332, -0.1610013, -0.84361607)
 
 [node name="PCCase" parent="content" unique_id=1335604649 groups=["grabbable"] instance=ExtResource("9_au2ei")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, -0.31351364, -0.76480335)
+transform = Transform3D(-0.8916958, 0, 0.45263523, 0, 1, 0, -0.45263523, 0, -0.8916958, -0.5, -0.31351364, -0.76480335)
 
 [node name="PSU" parent="content" unique_id=1145228495 instance=ExtResource("11_g8mav")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.20299375, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.13452171, -0.4807719)
 
 [node name="Panel" parent="content" unique_id=1930520027 instance=ExtResource("12_75og2")]
 transform = Transform3D(0.043531325, -0.99905205, 0, 0.99905205, 0.043531325, 0, 0, 0, 1, 0.15688801, -0.87919396, -0.8415003)
 snap_distance = 0.4
+
+[node name="InstructionScreen" type="Node3D" parent="content" unique_id=1088322883]
+transform = Transform3D(0.0817506, 0, 0.99665296, 0, 1, 0, -0.99665296, 0, 0.0817506, -0.85, 0.1, -0.19246493)
+script = ExtResource("15_ylsow")
+
+[node name="Background" type="MeshInstance3D" parent="content/InstructionScreen" unique_id=1218984897]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_vhfmv")
+mesh = SubResource("BoxMesh_hakm4")
+
+[node name="Header" type="Label3D" parent="content/InstructionScreen" unique_id=323829763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.01)
+pixel_size = 0.001
+text = "PC BUILDER XR"
+font = ExtResource("2_kyuun")
+outline_size = 0
+
+[node name="StepLabel" type="Label3D" parent="content/InstructionScreen" unique_id=849127621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.01)
+pixel_size = 0.001
+text = "STEP 1 OF 7"
+font = ExtResource("2_kyuun")
+font_size = 24
+outline_size = 0
+
+[node name="TitleLabel" type="Label3D" parent="content/InstructionScreen" unique_id=1313407500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.01)
+pixel_size = 0.001
+text = "Install the CPU"
+font = ExtResource("2_kyuun")
+font_size = 40
+outline_size = 0
+
+[node name="InstructionLabel" type="Label3D" parent="content/InstructionScreen" unique_id=1761035490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.01)
+pixel_size = 0.001
+text = "Place the CPU into its socket."
+font = ExtResource("2_kyuun")
+font_size = 24
+outline_size = 0
+autowrap_mode = 3
+width = 550.0
+
+[node name="ProgressLabel" type="Label3D" parent="content/InstructionScreen" unique_id=253786033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0.01)
+pixel_size = 0.001
+text = "CPU: 0/1"
+font = ExtResource("2_kyuun")
+font_size = 28
+outline_size = 0
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 

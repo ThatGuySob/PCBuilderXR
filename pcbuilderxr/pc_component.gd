@@ -16,6 +16,8 @@ var holding_hand: Node3D = null
 var grab_offset := Transform3D.IDENTITY
 var original_collision_mask: int
 var original_collision_layer: int
+var info_scene = preload("res://pcbuilderxr/component_info.tscn")
+var info_bubble: Node3D = null
 
 @onready var grab_area: Area3D = $GrabArea
 
@@ -23,6 +25,10 @@ var original_collision_layer: int
 func _ready() -> void:
 	grab_area.area_entered.connect(_on_area_entered)
 	grab_area.area_exited.connect(_on_area_exited)
+	
+	contact_monitor = true
+	max_contacts_reported = 4
+	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(_delta: float) -> void:
@@ -47,6 +53,9 @@ func grab(hand: Node3D) -> void:
 	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	freeze = true
 	held = true
+	info_bubble = info_scene.instantiate()
+	get_tree().current_scene.add_child(info_bubble)
+	info_bubble.setup(self, component_name)
 
 	print(component_name, " grabbed")
 
@@ -58,14 +67,22 @@ func release() -> void:
 	held = false
 	holding_hand = null
 
+	if is_instance_valid(info_bubble):
+		info_bubble.queue_free()
+		info_bubble = null
+
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 
+	if try_snap():
+		collision_mask = original_collision_mask
+		collision_layer = original_collision_layer
+		return
+
+	global_position += Vector3(0, 0.05, 0)
+
 	collision_mask = original_collision_mask
 	collision_layer = original_collision_layer
-
-	if try_snap():
-		return
 
 	freeze = false
 	sleeping = false
@@ -192,3 +209,46 @@ func check_dependencies() -> bool:
 
 	print("Dependency rejected")
 	return false
+
+func _on_body_entered(body: Node) -> void:
+	if held or installed:
+		return
+
+	if body.is_in_group("workbench"):
+		call_deferred("settle_on_table")
+
+
+func settle_on_table() -> void:
+	if held or installed:
+		return
+
+	freeze = true
+
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+
+	var faces = [
+		Vector3.UP,
+		Vector3.DOWN,
+		Vector3.LEFT,
+		Vector3.RIGHT,
+		Vector3.FORWARD,
+		Vector3.BACK
+	]
+
+	var closest_face = Vector3.ZERO
+	var best_dot: float = -INF
+
+	for face in faces:
+		var world_face = (global_basis * face).normalized()
+		var alignment = world_face.dot(Vector3.DOWN)
+
+		if alignment > best_dot:
+			best_dot = alignment
+			closest_face = world_face
+
+	var correction = Quaternion(closest_face, Vector3.DOWN)
+
+	global_basis = (
+		Basis(correction) * global_basis
+	).orthonormalized()

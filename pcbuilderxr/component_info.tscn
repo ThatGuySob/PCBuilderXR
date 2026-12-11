@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c24tojsoia47l"]
+
+[ext_resource type="Script" uid="uid://by1vmtxqpisab" path="res://pcbuilderxr/component_info.gd" id="1_cfjyp"]
+[ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_qiev0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fxmcq"]
+shading_mode = 0
+albedo_color = Color(0.09019608, 0.15686275, 0.23529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i7yid"]
+size = Vector3(0.36, 0.18, 0.005)
+
+[node name="ComponentInfo" type="Node3D" unique_id=676173481]
+script = ExtResource("1_cfjyp")
+
+[node name="Background" type="MeshInstance3D" parent="." unique_id=1208904392]
+material_override = SubResource("StandardMaterial3D_fxmcq")
+mesh = SubResource("BoxMesh_i7yid")
+
+[node name="TitleLabel" type="Label3D" parent="." unique_id=1764375180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.004)
+pixel_size = 0.0007
+modulate = Color(0.5764706, 0.77254903, 0.99215686, 1)
+text = "CPU"
+font = ExtResource("2_qiev0")
+outline_size = 0
+width = 460.0
+
+[node name="DescriptionLabel" type="Label3D" parent="." unique_id=1346743929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.004)
+pixel_size = 0.0007
+text = "The brain of the computer."
+font = ExtResource("2_qiev0")
+font_size = 24
+outline_size = 0
+autowrap_mode = 3
+width = 460.0
