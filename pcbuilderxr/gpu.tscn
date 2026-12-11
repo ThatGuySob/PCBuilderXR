@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vnoe142a3hg3"]
 
 [ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_3nrnp"]
+[ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_pbtrs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6pvu"]
 albedo_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
@@ -9,7 +10,7 @@ albedo_color = Color(0.25882354, 0.25882354, 0.25882354, 1)
 size = Vector3(0.24, 0.11, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
-size = Vector3(0.04, 0.004, 0.04)
+size = Vector3(0.24, 0.11, 0.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fxmcq"]
 size = Vector3(0.26, 0.13, 0.06)
@@ -34,3 +35,12 @@ shape = SubResource("BoxShape3D_i7yid")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1207709515]
 shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="ComponentLabel" type="Label3D" parent="." unique_id=772944264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+pixel_size = 0.0003
+billboard = 1
+text = "GPU"
+font = ExtResource("2_pbtrs")
+font_size = 96
+outline_size = 8

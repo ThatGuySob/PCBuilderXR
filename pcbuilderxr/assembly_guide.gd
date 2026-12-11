@@ -122,3 +122,25 @@ func update_screen() -> void:
 		)
 
 	progress_label.text = "\n".join(progress_text)
+
+func reset_guide() -> void:
+	current_step = 0
+	installed_components.clear()
+
+	title_label.modulate = Color.WHITE
+	progress_label.modulate = Color.WHITE
+
+	update_screen()
+
+func can_install(component_name: String) -> bool:
+	if current_step >= steps.size():
+		return false
+
+	var required = steps[current_step]["required"]
+
+	if not required.has(component_name):
+		return false
+
+	var count = installed_components.get(component_name, 0)
+
+	return count < required[component_name]

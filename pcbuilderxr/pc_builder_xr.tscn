@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bu8banmfqunyv" path="res://pcbuilderxr/cpu.tscn" id="2_oyimb"]
 [ext_resource type="Script" uid="uid://c7opuuput1eek" path="res://pcbuilderxr/recover_button.gd" id="3_8bv6l"]
 [ext_resource type="AudioStream" uid="uid://c58hu0nlcoghr" path="res://audio/success.ogg" id="3_ekf13"]
+[ext_resource type="Script" uid="uid://ca6xpvjojsy1" path="res://pcbuilderxr/restart_button.gd" id="5_0bei4"]
 [ext_resource type="PackedScene" uid="uid://cyur20ite6t7o" path="res://pcbuilderxr/ram.tscn" id="5_a6pvu"]
 [ext_resource type="PackedScene" uid="uid://gv263vu7wvna" path="res://pcbuilderxr/godot_plushy.tscn" id="5_rno2n"]
 [ext_resource type="PackedScene" uid="uid://c0ltb6okkivfw" path="res://pcbuilderxr/ssd.tscn" id="6_2pude"]
@@ -29,6 +30,12 @@
 [ext_resource type="PackedScene" uid="uid://bnf6crykenhd2" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_n6pw6"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7kbgj"]
+size = Vector3(0.155, 0.26, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ylsow"]
+size = Vector3(0.155, 0.26, 0.11)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_expav"]
 rough = true
@@ -277,7 +284,20 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="godot_plushy" parent="content" unique_id=1896223643 instance=ExtResource("5_rno2n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019337118, -0.31102094, -1.0056467)
+collision_layer = 2
+collision_mask = 4
+mass = 0.2
 continuous_cd = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="content/godot_plushy" unique_id=1963693085]
+transform = Transform3D(1.4763227, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13584787, -0.007877827)
+shape = SubResource("BoxShape3D_7kbgj")
+
+[node name="GrabArea" type="Area3D" parent="content/godot_plushy" unique_id=1085514086]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/godot_plushy/GrabArea" unique_id=301636213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12207, 0)
+shape = SubResource("BoxShape3D_ylsow")
 
 [node name="Workbench" type="StaticBody3D" parent="content" unique_id=2037367540 groups=["workbench"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.8)
@@ -317,6 +337,24 @@ shape = SubResource("BoxShape3D_vhfmv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017003328)
 pixel_size = 0.0007
 text = "Recover Items"
+font = ExtResource("2_kyuun")
+
+[node name="RestartButton" type="Area3D" parent="content/Workbench" unique_id=720184336 node_paths=PackedStringArray("assembly_guide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.658777, 0, 0.41916618)
+script = ExtResource("5_0bei4")
+assembly_guide = NodePath("../../InstructionScreen")
+
+[node name="buttonmesh" type="MeshInstance3D" parent="content/Workbench/RestartButton" unique_id=598867625]
+material_override = SubResource("StandardMaterial3D_hakm4")
+mesh = SubResource("BoxMesh_31u35")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="content/Workbench/RestartButton" unique_id=1550329425]
+shape = SubResource("BoxShape3D_vhfmv")
+
+[node name="Label3D" type="Label3D" parent="content/Workbench/RestartButton" unique_id=1165817385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017003328)
+pixel_size = 0.0007
+text = "Restart"
 font = ExtResource("2_kyuun")
 
 [node name="Recovery point" type="Marker3D" parent="content/Workbench" unique_id=1532590211]
@@ -493,7 +531,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.13452171, -0.4807719)
 transform = Transform3D(0.043531325, -0.99905205, 0, 0.99905205, 0.043531325, 0, 0, 0, 1, 0.15688801, -0.87919396, -0.8415003)
 snap_distance = 0.4
 
-[node name="InstructionScreen" type="Node3D" parent="content" unique_id=1088322883]
+[node name="InstructionScreen" type="Node3D" parent="content" unique_id=1088322883 groups=["assembly_guide"]]
 transform = Transform3D(0.0817506, 0, 0.99665296, 0, 1, 0, -0.99665296, 0, 0.0817506, -0.85, 0.1, -0.19246493)
 script = ExtResource("15_ylsow")
 

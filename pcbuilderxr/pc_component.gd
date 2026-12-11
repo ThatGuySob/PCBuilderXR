@@ -20,12 +20,16 @@ var info_scene = preload("res://pcbuilderxr/component_info.tscn")
 var info_bubble: Node3D = null
 
 @onready var grab_area: Area3D = $GrabArea
-
+var original_parent: Node3D
+var original_transform: Transform3D
 
 func _ready() -> void:
+	original_parent = get_parent()
+	original_transform = transform
+
 	grab_area.area_entered.connect(_on_area_entered)
 	grab_area.area_exited.connect(_on_area_exited)
-	
+
 	contact_monitor = true
 	max_contacts_reported = 4
 	body_entered.connect(_on_body_entered)
@@ -116,7 +120,18 @@ func try_snap() -> bool:
 
 	if closest_socket == null:
 		return false
-		
+
+	var guide = get_tree().get_first_node_in_group("assembly_guide")
+
+	if is_instance_valid(guide):
+		if not guide.can_install(component_name):
+			show_feedback(
+				closest_socket,
+				"Complete the current step first!",
+				false
+			)
+			return false
+
 	if not check_dependencies():
 		show_feedback(closest_socket, dependency_message, false)
 		return false
@@ -127,6 +142,9 @@ func try_snap() -> bool:
 	reparent(closest_socket, true)
 	global_transform = snap_point.global_transform
 	installed = true
+	var component_label = get_node_or_null("ComponentLabel")
+	if component_label:
+		component_label.hide()
 
 	closest_socket.set_meta("occupied", true)
 
@@ -252,3 +270,50 @@ func settle_on_table() -> void:
 	global_basis = (
 		Basis(correction) * global_basis
 	).orthonormalized()
+
+func reset_component() -> void:
+	freeze = true
+
+	if installed:
+		get_parent().set_meta("occupied", false)
+
+	if held:
+		if is_instance_valid(holding_hand):
+			holding_hand.held_object = null
+
+		collision_layer = original_collision_layer
+		collision_mask = original_collision_mask
+
+	held = false
+	installed = false
+	holding_hand = null
+
+	if is_instance_valid(info_bubble):
+		info_bubble.queue_free()
+		info_bubble = null
+
+	if get_parent() != original_parent:
+		reparent(original_parent, true)
+
+	transform = original_transform
+
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+
+	var component_label = get_node_or_null("ComponentLabel")
+
+	if component_label:
+		component_label.show()
+
+	var feedback_label = get_node_or_null("InstallationLabel")
+
+	if feedback_label:
+		if feedback_label.has_meta("feedback_tween"):
+			var tween = feedback_label.get_meta("feedback_tween")
+			if tween.is_valid():
+				tween.kill()
+
+		feedback_label.hide()
+
+	freeze = false
+	sleeping = false

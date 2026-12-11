@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_trtsh"]
 [ext_resource type="PackedScene" uid="uid://cdu1qabw5ior0" path="res://models/power-supply-unit.glb" id="2_apc05"]
+[ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="3_lk33m"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7yid"]
 size = Vector3(0.152, 0.09, 0.149)
@@ -29,3 +30,12 @@ shape = SubResource("BoxShape3D_i7yid")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1207709515]
 shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="ComponentLabel" type="Label3D" parent="." unique_id=956188826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+pixel_size = 0.0003
+billboard = 1
+text = "PSU"
+font = ExtResource("3_lk33m")
+font_size = 96
+outline_size = 8

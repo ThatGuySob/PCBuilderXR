@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bu8banmfqunyv"]
 
 [ext_resource type="Script" uid="uid://byj81ht5xo274" path="res://pcbuilderxr/pc_component.gd" id="1_kmtef"]
+[ext_resource type="FontFile" uid="uid://cd0db1s1j7js0" path="res://fonts/Minecraft.ttf" id="2_10bgb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6pvu"]
 albedo_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
@@ -32,3 +33,12 @@ shape = SubResource("BoxShape3D_i7yid")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea" unique_id=1207709515]
 shape = SubResource("BoxShape3D_fxmcq")
+
+[node name="ComponentLabel" type="Label3D" parent="." unique_id=1737249242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+pixel_size = 0.0003
+billboard = 1
+text = "CPU"
+font = ExtResource("2_10bgb")
+font_size = 96
+outline_size = 8
